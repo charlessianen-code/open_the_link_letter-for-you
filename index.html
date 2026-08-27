@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter for Hanna</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 340px;
+      height: 220px;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      z-index: 10;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.03);
+    }
+
+    .envelope-wrapper.opened {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #f5e6c8, #e8d5b0);
+      border-radius: 6px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.2);
+      overflow: hidden;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      background: linear-gradient(145deg, #e8d5b0, #d4c09a);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+    }
+
+    .envelope-wrapper.opened .flap {
+      transform: rotateX(180deg);
+    }
+
+    .seal {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle, #c41e3a, #8b0000);
+      border-radius: 50%;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      transition: opacity 0.4s, transform 0.4s;
+      font-size: 22px;
+    }
+
+    .envelope-wrapper.opened .seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .envelope-front {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      background: linear-gradient(145deg, #f0e0c0, #e0d0a8);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .to-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #5c4033;
+    }
+
+    .from-label {
+      font-size: 14px;
+      color: #7a5c4a;
+      letter-spacing: 1px;
+    }
+
+    .hint {
+      margin-top: 25px;
+      color: #e0d0b0;
+      font-size: 16px;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      transition: opacity 0.4s;
+      text-align: center;
+    }
+
+    .envelope-wrapper.opened + .hint {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -40%) scale(0.85);
+      width: 90%;
+      max-width: 420px;
+      background: #fffdf8;
+      border-radius: 4px;
+      padding: 36px 28px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 20;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .letter.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #e8d5b0;
+      padding-bottom: 14px;
+    }
+
+    .letter-header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: #8b4513;
+      margin-bottom: 4px;
+    }
+
+    .letter-header p {
+      font-size: 13px;
+      color: #a08060;
+      letter-spacing: 1px;
+    }
+
+    .letter-body {
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: #3d2b1f;
+    }
+
+    .letter-body p {
+      margin-bottom: 16px;
+    }
+
+    .letter-body .hearts {
+      color: #c41e3a;
+      font-size: 18px;
+    }
+
+    .letter-footer {
+      margin-top: 28px;
+      text-align: right;
+      font-family: 'Great Vibes', cursive;
+      font-size: 24px;
+      color: #8b4513;
+    }
+
+    .read-btn {
+      display: block;
+      margin: 28px auto 0;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #c41e3a, #8b0000);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
+    }
+
+    .read-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(196, 30, 58, 0.55);
+    }
+
+    .reply-section {
+      display: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px dashed #d4c09a;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .reply-section.show {
+      display: block;
+    }
+
+    .reply-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #5c4033;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .reply-section textarea {
+      width: 100%;
+      height: 120px;
+      padding: 14px;
+      border: 1px solid #e0d0a8;
+      border-radius: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      resize: vertical;
+      background: #fffaf0;
+      color: #3d2b1f;
+      outline: none;
+    }
+
+    .reply-section textarea:focus {
+      border-color: #c41e3a;
+    }
+
+    .send-reply-btn {
+      display: block;
+      margin: 14px auto 0;
+      padding: 11px 28px;
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .send-reply-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+    }
+
+    .send-reply-btn:disabled {
+      background: #888;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      margin-top: 18px;
+      padding: 14px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      color: #2e7d32;
+      font-size: 15px;
+    }
+
+    .success-msg.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .envelope-wrapper {
+        width: 300px;
+        height: 195px;
+      }
+      .letter {
+        width: 94%;
+        padding: 28px 20px 22px;
+      }
+      .letter-body {
+        font-size: 15.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="seal">♥</div>
+        <div class="envelope-front">
+          <div class="to-label">Hanna</div>
+          <div class="from-label">With love</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint" id="hint">Click the envelope to open</p>
+
+    <div class="letter" id="letter">
+      <div class="letter-header">
+        <h1>Hanna</h1>
+        <p>A letter from the heart</p>
+      </div>
+
+      <div class="letter-body">
+        <p>Hanna,</p>
+        <p>Alam nating dalawa na mali yung ginawa natin, at pareho nating gusto yung mga nangyari.</p>
+        <p>To be honest, matagal ko nang alam yung mga pictures mo noon — yung mga ganon — nung bakasyon. Nakalimutan mo kasing i-logout yung IG mo sa phone ko, kaya nakita ko yung conversation niyo ni Mootsilog. Gusto kita isumbong noon sa ginagawa mo, pero hinayaan ko na lang.</p>
+        <p>About sa mga videos mo, matagal ko na rin alam. Ako lang yung nag-recover nun, mag-isa. Sorry kung nagsinungaling ako tungkol doon — sinabi kong may kasama ako nung nakita ko yung ano mo. Pero nung nagcha-chat pa lang kayo ni Renzu, doon sa account mo na na-hack, account mo lang yung na-recover namin. Yung mga pictures, ako lang yung nakapag-recover nun, mula pa noong June.</p>
+        <p>Sorry kung nagsinungaling ako tungkol doon. Sana mapatawad mo pa rin ako.</p>
+        <p>Kung hindi mo na ako kilalanin bilang kaibigan, tanggap ko yun. Pero ako, kaibigan pa rin kita kahit pinapalayo na ako sayo ni Mama.</p>
+        <p>Sana kalimutan na lang natin yung mga nangyari sa ating dalawa. To be honest, may feelings pa rin ako sayo kaya kita ipaglalaban kay Mama. Pero hindi na siguro, baka hindi na sila maniwala.</p>
+        <p>I love you, Hanna <span class="hearts">♥️♥️</span></p>
+        <p>Alam ko biglaan yung sinabi kong “I love you.”</p>
+      </div>
+
+      <div class="letter-footer">— Always</div>
+
+      <button class="read-btn" id="readBtn" onclick="showReply()">I've read the letter</button>
+
+      <div class="reply-section" id="replySection">
+        <h3>Your Reply</h3>
+        <form id="replyForm" action="https://formspree.io/f/xkjnwknr" method="POST">
+          <textarea name="reply" id="replyText" placeholder="Write your reply here..." required></textarea>
+          <input type="hidden" name="_subject" value="💌 Hanna replied to your letter">
+          <button type="submit" class="send-reply-btn" id="sendBtn">Send Reply</button>
+        </form>
+        <div class="success-msg" id="successMsg">
+          Your reply has been sent ✓
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const letter = document.getElementById('letter');
+      const hint = document.getElementById('hint');
+
+      if (envelope.classList.contains('opened')) return;
+
+      envelope.classList.add('opened');
+      hint.style.opacity = '0';
+
+      setTimeout(() => {
+        letter.classList.add('show');
+      }, 600);
+    }
+
+    function showReply() {
+      document.getElementById('readBtn').style.display = 'none';
+      document.getElementById('replySection').classList.add('show');
+    }
+
+    document.getElementById('replyForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const btn = document.getElementById('sendBtn');
+      const success = document.getElementById('successMsg');
+      const textarea = document.getElementById('replyText');
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      try {
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: new FormData(this),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          success.classList.add('show');
+          textarea.disabled = true;
+          btn.style.display = 'none';
+        } else {
+          alert('Something went wrong. Please try again.');
+          btn.disabled = false;
+          btn.textContent = 'Send Reply';
+        }
+      } catch (error) {
+        alert('Network error. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Send Reply';
+      }
+    });
+  </script>
+</body>
+</html>
